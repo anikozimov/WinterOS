@@ -1,0 +1,77 @@
+name: Build WinterOS APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Present only if you added the optional signing secrets (see README).
+      HAS_RELEASE_KEY: ${{ secrets.WINTEROS_KEYSTORE_BASE64 != '' }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinterOS-1.0-debug-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Decode release keystore
+        if: env.HAS_RELEASE_KEY == 'true'
+        run: echo "${{ secrets.WINTEROS_KEYSTORE_BASE64 }}" | base64 --decode > "$RUNNER_TEMP/winteros-release.jks"
+
+      - name: Build signed release APK
+        if: env.HAS_RELEASE_KEY == 'true'
+        env:
+          WINTEROS_KEYSTORE_FILE: ${{ runner.temp }}/winteros-release.jks
+          WINTEROS_KEYSTORE_PASSWORD: ${{ secrets.WINTEROS_KEYSTORE_PASSWORD }}
+          WINTEROS_KEY_ALIAS: ${{ secrets.WINTEROS_KEY_ALIAS }}
+          WINTEROS_KEY_PASSWORD: ${{ secrets.WINTEROS_KEY_PASSWORD }}
+        run: gradle :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Upload release APK
+        if: env.HAS_RELEASE_KEY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinterOS-1.0-release-APK
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30

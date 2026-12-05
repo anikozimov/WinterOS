@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">WinterOS</string>
+    <string name="tagline">Sizning qishki muhitingiz</string>
+
+    <string name="status_permission">Ustida ko\'rsatish uchun ruxsat kerak</string>
+    <string name="status_ready">Tayyor · qor o\'chiq</string>
+    <string name="status_active">Qor yog\'moqda</string>
+    <string name="status_paused">Qor pauzada</string>
+
+    <string name="perm_title">Boshqa ilovalar ustida ko\'rsatishga ruxsat bering</string>
+    <string name="perm_body">WinterOS qorni boshqa ilovalar ustida chizish uchun shu ruxsatga muhtoj. U ekrandagi narsalarni hech qachon o\'qimaydi va ularga tegmaydi.</string>
+    <string name="perm_button">Ruxsat berish</string>
+
+    <string name="btn_start">Qorni boshlash</string>
+    <string name="btn_stop">Qorni to\'xtatish</string>
+    <string name="btn_pause">Pauza</string>
+    <string name="btn_resume">Davom ettirish</string>
+    <string name="preview_live">Jonli ko\'rinish</string>
+
+    <string name="section_mode">Qish rejimi</string>
+    <string name="mode_classic">Klassik qor</string>
+    <string name="mode_soft">Yumshoq qor</string>
+    <string name="mode_blizzard">Bo\'ron</string>
+    <string name="mode_night">Tungi qor</string>
+    <string name="mode_magical">Sehrli qor</string>
+    <string name="mode_classic_desc">Yumaloq qor parchalari va oldingi planda bir nechta kristallar bilan muvozanatli qor.</string>
+    <string name="mode_soft_desc">Sekin uchib yuruvchi kam, yirik va xira qor parchalari. Sokin va minimal.</string>
+    <string name="mode_blizzard_desc">Kuchli, shamolli va yengil tumanli zich, tez qor chiziqlari.</string>
+    <string name="mode_night_desc">Qorong\'i qish kechasida jimgina yiltillovchi qor.</string>
+    <string name="mode_magical_desc">Uchib yurganda yiltillovchi pastel rangli nurli sharlar va uchqunlar.</string>
+
+    <string name="section_controls">Qor sozlamalari</string>
+    <string name="ctl_density">Zichlik</string>
+    <string name="ctl_speed">Tezlik</string>
+    <string name="ctl_wind">Shamol kuchi</string>
+    <string name="ctl_wind_dir">Shamol yo\'nalishi</string>
+    <string name="dir_left">Chap</string>
+    <string name="dir_variable">O\'zgaruvchan</string>
+    <string name="dir_right">O\'ng</string>
+
+    <string name="section_effects">Effektlar va quvvat</string>
+    <string name="sw_motion">Harakat effektlari</string>
+    <string name="sw_motion_desc">Telefonni egganingizda qor siljiydi, silkitganingizda uchqunlanadi.</string>
+    <string name="sw_motion_unavailable">Bu qurilmada akselerometr yo\'q.</string>
+    <string name="sw_motion_battery">Batareyani tejash yoqilganda o\'chiq.</string>
+    <string name="sw_perf">Unumdorlik rejimi</string>
+    <string name="sw_perf_desc">30 FPS va taxminan 30% kam qor parchalari. Protsessorga yengil.</string>
+    <string name="sw_battery">Batareyani tejash</string>
+    <string name="sw_battery_desc">24 FPS, yarim qor parchalari, yorug\'lik effektlarisiz va harakat sensori o\'chiq.</string>
+
+    <string name="settings_title">Sozlamalar</string>
+    <string name="set_appearance">Ko\'rinish</string>
+    <string name="theme_system">Tizim</string>
+    <string name="theme_light">Yorug\'</string>
+    <string name="theme_dark">Qorong\'i</string>
+    <string name="set_language">Til</string>
+    <string name="lang_system">Tizim</string>
+    <string name="lang_english">English</string>
+    <string name="lang_uzbek">O\'zbek</string>
+    <string name="set_smart">Avtomatik optimallashtirish</string>
+    <string name="set_smart_desc">Kadrlar tushib ketsa qor parchalari sonini kamaytiradi va Android\'ning Batareyani tejash rejimiga amal qiladi.</string>
+    <string name="set_permissions">Ruxsatlar</string>
+    <string name="perm_overlay_label">Boshqa ilovalar ustida ko\'rsatish</string>
+    <string name="perm_notif_label">Bildirishnomalar</string>
+    <string name="state_allowed">Ruxsat berilgan</string>
+    <string name="state_not_allowed">Ruxsat berilmagan</string>
+    <string name="btn_open">Ochish</string>
+    <string name="btn_app_settings">Ilova sozlamalarini ochish</string>
+    <string name="set_battery_hint">Android qorni fonda to\'xtatsa, Ilova sozlamalari › Batareya bo\'limida “Cheklovsiz”ni tanlang. Samsung: Sozlamalar › Ilovalar › WinterOS › Batareya.</string>
+    <string name="set_reset">Qor sozlamalarini tiklash</string>
+    <string name="reset_title">Qor sozlamalari tiklansinmi?</string>
+    <string name="reset_body">Rejim, sirpanchlar va tugmalar boshlang\'ich holatga qaytadi. Mavzu va til o\'zgarmaydi.</string>
+    <string name="btn_cancel">Bekor qilish</string>
+    <string name="btn_reset">Tiklash</string>
+    <string name="toast_reset_done">Qor sozlamalari tiklandi</string>
+    <string name="set_about">Ilova haqida</string>
+    <string name="about_body">WinterOS %1$s\nQor boshqa ilovalar ustidagi shaffof qatlamda chiziladi. U ilova belgilari va ilova mazmuni bilan o\'zaro ta\'sir qila olmaydi, Android esa uni qulflangan ekran yoki bank ilovalari kabi himoyalangan ekranlarda yashirishi mumkin.</string>
+
+    <string name="toast_overlay_needed">Avval “Boshqa ilovalar ustida ko\'rsatish”ga ruxsat bering</string>
+    <string name="toast_notif_denied">Bildirishnomalar o\'chiq. Qor baribir ishlaydi; uni shu ilovadan to\'xtating.</string>
+    <string name="toast_start_failed">Qor qatlamini ishga tushirib bo\'lmadi.</string>
+    <string name="toast_settings_failed">Tizim sozlamalarini ochib bo\'lmadi.</string>
+
+    <string name="notif_channel">Qor qatlami</string>
+    <string name="notif_channel_desc">WinterOS qori faol bo\'lganda ko\'rsatiladi</string>
+    <string name="notif_title_active">WinterOS qori faol</string>
+    <string name="notif_title_paused">WinterOS qori pauzada</string>
+    <string name="notif_text">%1$s · Ochish uchun bosing</string>
+    <string name="notif_action_pause">Pauza</string>
+    <string name="notif_action_resume">Davom</string>
+    <string name="notif_action_stop">To\'xtatish</string>
+
+    <string name="cd_settings">Sozlamalar</string>
+    <string name="cd_back">Orqaga</string>
+</resources>
